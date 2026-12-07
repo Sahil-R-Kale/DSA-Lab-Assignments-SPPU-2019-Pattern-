@@ -119,6 +119,7 @@ public:
 		}
 		else{
 			Node *temp=data[index].link;
+			Node *prev=data[index].link;
 			if(!temp){
 				cout<<"\nError! Record not found!"<<endl;
 				return;
@@ -134,11 +135,12 @@ public:
 					return;
 				}
 				else{
+					prev=temp;
 					temp=temp->link;
 				}
 			}
 			if(temp->key==s1){
-				temp->key=temp->value="";
+				prev->link=NULL;
 				delete temp;
 				cout<<"\nRecord deleted successfully!"<<endl;
 				return;
